@@ -25,5 +25,4 @@ spl_autoload_register(function (string $className): void {
     }
 });
 
-// Admin access password (change this default before deploying)
 define('ADMIN_PASSWORD', 'admin123');

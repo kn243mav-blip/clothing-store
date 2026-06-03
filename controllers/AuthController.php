@@ -89,12 +89,10 @@ class AuthController extends PageController
                     return;
                 }
 
-                // Bootstrap admin if none exists and the posted password equals ADMIN_PASSWORD
                 $count = (int)$this->db->query('SELECT COUNT(*) FROM users WHERE is_admin = 1')->fetchColumn();
                 if ($count === 0 && $password !== '' && $password === ADMIN_PASSWORD) {
                     $adminLogin = $login !== '' ? $login : 'admin';
 
-                    // If a user with this login exists, promote them; otherwise create new admin user
                     $stmt = $this->db->prepare('SELECT id FROM users WHERE login = :login');
                     $stmt->execute([':login' => $adminLogin]);
                     $existing = $stmt->fetch();

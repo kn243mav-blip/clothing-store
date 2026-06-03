@@ -15,7 +15,6 @@ class CatalogController extends PageController
         $category = trim((string)$this->request->get('category', ''));
         $q = trim((string)$this->request->get('q', ''));
 
-        // Build dynamic query with optional category and search
         $where = [];
         $params = [];
 
@@ -65,12 +64,10 @@ class CatalogController extends PageController
             $errors = $this->validate($old);
 
             if (empty($errors)) {
-                // Handle uploaded image
                 $imageUrl = '';
                 if (!empty($_FILES['image']) && ($_FILES['image']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
                     $file = $_FILES['image'];
                     if ($file['error'] === UPLOAD_ERR_OK) {
-                        // detect mime type with fallbacks in case ext-fileinfo is not available
                         $mime = '';
                         if (class_exists('finfo')) {
                             $finfo = new finfo(FILEINFO_MIME_TYPE);
@@ -163,7 +160,6 @@ class CatalogController extends PageController
             $errors = $this->validate($data);
 
             if (empty($errors)) {
-                // Image handling: remove existing or replace with uploaded
                 $imageUrl = $product['image_url'] ?? '';
                 if (!empty($this->request->post('remove_image'))) {
                     // remove existing file
@@ -263,7 +259,6 @@ class CatalogController extends PageController
         if ($this->request->isPost()) {
             $id = (int)$this->request->post('id', 0);
             if ($id > 0) {
-                // delete image file if exists
                 $stmt = $this->db->prepare('SELECT image_url FROM products WHERE id = :id');
                 $stmt->execute([':id' => $id]);
                 $img = $stmt->fetchColumn();

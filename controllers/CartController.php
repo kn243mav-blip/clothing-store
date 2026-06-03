@@ -146,7 +146,7 @@ class CartController extends PageController
         try {
             $this->db->beginTransaction();
 
-            // Validate stock per product (sum across sizes)
+            
             $total = 0.0;
             $itemsData = [];
             $requested = [];
@@ -182,7 +182,7 @@ class CartController extends PageController
                 }
             }
 
-            // Calculate totals and prepare items
+            // заг. сум
             foreach ($cart as $pid => $sizesArr) {
                 $pid = (int)$pid;
                 if (!is_array($sizesArr)) {
@@ -210,16 +210,14 @@ class CartController extends PageController
                 }
             }
 
-            // Insert order
+            
             $stmt = $this->db->prepare('INSERT INTO orders (user_id, total, status) VALUES (:user_id, :total, :status)');
             $stmt->execute([':user_id' => $_SESSION['user_id'], ':total' => $total, ':status' => 'confirmed']);
             $orderId = $this->db->lastInsertId();
 
-            // Insert items and decrement stock per product
             $itemStmt = $this->db->prepare('INSERT INTO order_items (order_id, product_id, product_name, unit_price, quantity, subtotal, size) VALUES (:order_id, :product_id, :product_name, :unit_price, :quantity, :subtotal, :size)');
             $stockStmt = $this->db->prepare('UPDATE products SET stock = stock - :qty WHERE id = :id');
 
-            // Group decrements by product id
             $decrements = [];
             foreach ($itemsData as $it) {
                 $itemStmt->execute([
@@ -242,7 +240,6 @@ class CartController extends PageController
 
             $this->db->commit();
 
-            // Clear cart
             unset($_SESSION['cart']);
 
             $_SESSION['flash_success'] = 'Замовлення оформлено. Номер замовлення #' . $orderId;

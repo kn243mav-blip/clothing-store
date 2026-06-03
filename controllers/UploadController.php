@@ -28,7 +28,6 @@ class UploadController extends PageController
             if ($file['error'] !== UPLOAD_ERR_OK) {
                 $error = 'Помилка завантаження файлу (код: ' . $file['error'] . ').';
             } else {
-                // detect mime with fallbacks
                 $realType = '';
                 if (class_exists('finfo')) {
                     $finfo = new finfo(FILEINFO_MIME_TYPE);

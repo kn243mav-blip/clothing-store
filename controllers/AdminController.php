@@ -82,7 +82,6 @@ class AdminController extends PageController
 
     public function action_login(): void
     {
-        // Admin login is handled via the normal auth login page.
         $this->redirect('auth/login');
     }
 
